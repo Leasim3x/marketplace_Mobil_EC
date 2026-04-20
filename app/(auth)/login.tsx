@@ -3,7 +3,7 @@ import { Button, Text, TextInput, View } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import { api } from '../src/services/api';
+import { api } from '../../src/services/api';
 
 export default function Login() {
 
@@ -26,7 +26,7 @@ export default function Login() {
             console.log('TOKEN GUARDADO:', token);
 
             // Redirección
-            router.replace('/home');
+            router.replace('/seleccionar-modo');
 
         } catch (error: any) {
             console.log('Error login:', error.response?.data || error.message);

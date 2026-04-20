@@ -13,13 +13,22 @@ export default function Index() {
 
   const verificarSesion = async () => {
     const token = await AsyncStorage.getItem('token');
+    const modo = await AsyncStorage.getItem('modo');
 
-    if (token) {
-      // 🔥 ya está logueado
+    if (!token) {
+      router.replace('/login');
+      return;
+    }
+
+    if (!modo) {
+      router.replace('/seleccionar-modo');
+      return;
+    }
+
+    if (modo === 'cliente') {
       router.replace('/home');
     } else {
-      // 🔥 no está logueado
-      router.replace('/login');
+      router.replace('/home-proveedor');
     }
   };
 
